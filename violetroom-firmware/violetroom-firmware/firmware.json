@@ -1,0 +1,8 @@
+{
+  "name": "VioletRoom",
+  "version": "1.0",
+  "identity": "VLTROOM1",
+  "options": {
+    "trs_midi": true
+  }
+}
