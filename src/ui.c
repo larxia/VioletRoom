@@ -130,7 +130,6 @@ static void draw_scope(ui_state_t *ui, int x, int y, int w, int h)
             pixel(px, py, COL_WAVE);
             /* Glow below */
             if (py < cy) pixel(px, py + 1, COL_DOT_OFF);
-            prev_y = py;
         }
     }
 }
