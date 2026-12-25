@@ -20,7 +20,7 @@ jobs:
 
       - name: Initialize foma project
         working-directory: build-env
-        run: ./fm1 new "VioletRoom" --identity VLTROOM1
+        run: ./fm1 new "VioletRoom" --identity FM-1_860
 
       - name: Copy source files
         run: |
