@@ -79,7 +79,7 @@ static void draw_play(ui_state_t *ui, dx7_engine_t *eng, arp_t *arp)
 {
     /* Title bar */
     rect(0, 0, 240, 28, COL_PANEL);
-    text(8, 6, "VIOLET ROOM", COL_ACCENT2);
+    text(8, 6, "VIOLET ROOM 2", COL_ACCENT2);
 
     /* Patch name — large and centered */
     rect(0, 32, 240, 48, COL_BG);
