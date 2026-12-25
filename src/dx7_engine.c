@@ -114,7 +114,7 @@ static const uint32_t note_freq[128] = {
 /* Output level → linear amplitude (Q16)                               */
 /* DX7 output levels 0-99 map exponentially                           */
 /* ------------------------------------------------------------------ */
-static const uint16_t ol_to_amp[100] = {
+static const uint32_t ol_to_amp[100] = {
         0,     1,     1,     1,     2,     2,     3,     3,
         4,     5,     6,     7,     8,    10,    11,    13,
        15,    18,    21,    24,    28,    32,    37,    43,

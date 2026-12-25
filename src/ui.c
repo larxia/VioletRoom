@@ -114,7 +114,6 @@ static void draw_scope(ui_state_t *ui, int x, int y, int w, int h)
     }
     if (any_note) {
         uint8_t fc = ui->frame_counter;
-        int prev_y = cy;
         for (int px = x + 2; px < x + w - 2; px++) {
             /* Simple sine-ish wave animation */
             int phase = (px - x) * 8 + fc * 4;

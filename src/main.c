@@ -244,8 +244,8 @@ static void handle_panel(void)
                 arpeggio.tempo_ms = (uint16_t)ms;
             }
             break;
-        case PAGE_DETAIL:
-            /* Scroll through ops — future */
+        case PAGE_FX:
+            /* System page — no encoder action */
             break;
         }
         ui.needs_redraw = 1;
