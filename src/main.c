@@ -102,16 +102,16 @@ void setup(void)
 /* ------------------------------------------------------------------ */
 static void handle_midi(void)
 {
-    uint8_t msg[4];
-    while (midi_read(msg, MIDI_USB) || midi_read(msg, MIDI_TRS)) {
-        uint8_t status = msg[0] & 0xF0;
-        /* uint8_t chan = msg[0] & 0x0F; */
+    uint8_t st, d1, d2;
+    while (midi_read(&st, &d1, &d2) || 0) {
+        uint8_t status = st & 0xF0;
+        /* uint8_t chan = st & 0x0F; */
 
         switch (status) {
         case 0x90: /* Note On */
-            if (msg[2] > 0) {
-                uint8_t note = msg[1];
-                uint8_t vel = msg[2];
+            if (d2 > 0) {
+                uint8_t note = d1;
+                uint8_t vel = d2;
 
                 ui_note_on(&ui, note, vel);
 
@@ -138,7 +138,7 @@ static void handle_midi(void)
         case 0x80: /* Note Off */
         note_off:
             {
-                uint8_t note = msg[1];
+                uint8_t note = d1;
                 ui_note_off(&ui, note);
 
                 if (ui.chord_enabled) {
@@ -159,9 +159,9 @@ static void handle_midi(void)
             break;
 
         case 0xB0: /* Control Change */
-            if (msg[1] == 1) {
+            if (d1 == 1) {
                 /* Mod wheel — could modulate LFO depth */
-            } else if (msg[1] == 123) {
+            } else if (d1 == 123) {
                 /* All Notes Off */
                 push_event(3, 0, 0);
                 arp_clear(&arpeggio);
